@@ -1,0 +1,15 @@
+services:
+  hamzang:
+    build: ./server
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      REGISTRATION_KEY: ${REGISTRATION_KEY:?Set REGISTRATION_KEY in .env}
+      DB_PATH: /data/hamzang.db
+    volumes:
+      - hamzang-data:/data
+    restart: unless-stopped
+volumes:
+  hamzang-data:
