@@ -1,0 +1,1 @@
+(()=>{const api=globalThis.browser||chrome;const apply=s=>{document.documentElement.dataset.theme=s?.settings?.theme||'automatic'};api.storage.local.get('state').then(r=>apply(r.state));api.storage.onChanged.addListener(c=>{if(c.state)apply(c.state.newValue)});})();

@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 DB=os.getenv('DB_PATH','hamzang.db')
-app=FastAPI(title='Hamzang',version='0.1.0')
+app=FastAPI(title='Hamzang',version='0.1.1')
 app.add_middleware(CORSMiddleware,allow_origins=['*'],allow_methods=['*'],allow_headers=['*'])
 @contextmanager
 def db():

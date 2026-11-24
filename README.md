@@ -1,4 +1,4 @@
-# Hamzang — 0.1.0
+# Hamzang — 0.1.1
 
 Local-first personal and centralized browser alarms. Development preview, not a production-certified employee monitoring system.
 
@@ -47,3 +47,7 @@ python scripts/build.py
 - Dashboard shows recent event timelines and device revision comparisons; advanced report filtering, historical recipient snapshots, unknown-outcome summaries and notifications for misses/sync failures are not implemented. Recent activity display is capped at 2,000 records; stored events remain in SQLite.
 - Timer supports start/reset/stop, not pause/resume. Per-alarm volume, sound previews and advanced animation are not implemented. Past one-time alarms first received after their due time are not reported as observed misses. Recurring reconciliation has a bounded catch-up count. Disconnecting removes managed configuration and drops queued reports; avoid disconnecting before a successful sync.
 - Registration uses a shared key for first enrollment; first-use email identity is self-asserted. Pairing protects existing accounts but is not email verification. Admin sessions expire after 24 hours; logout clears the local token, not the server session. Production hardening needs rate limiting, stricter request schemas and upload validation, session revocation, event authorization, audit/retention policies and security review. Device-reported events are not proof of employee presence. Use clear notice and consent and do not use this preview for critical alarms.
+
+## Appearance and file uploads (0.1.1)
+
+Choose Automatic, Light or Dark in extension Settings and in the dashboard header. The extension preference applies to alarm windows and overlays. The dashboard preference is stored in the administrator browser. Alarm editing and profile editing open a regular extension tab, so the operating system file chooser cannot destroy the toolbar popup or its form. After saving, close the editor tab if desired. To update, keep the existing extension installation directory and reload it; keep the existing Docker volume and `.env`.
