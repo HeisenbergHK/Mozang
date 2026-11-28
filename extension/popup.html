@@ -1,1 +1,24 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="extension"><main><header class="row between"><h1><span class="brand-mark">◷</span> Hamzang</h1><nav><button id="notifications">Alerts</button><button id="settings">Settings</button><button id="profile">Profile</button></nav></header><p id="error" class="error" role="alert"></p><div id="content"></div></main><dialog id="modal"></dialog><script src="theme.js"></script><script src="core.js"></script><script src="popup.js"></script></body></html>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hamzang</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body class="extension needs-profile">
+<main>
+<header class="row between">
+<div class="row brand-row"><div><h1><span class="brand-mark">◷</span> Hamzang</h1><p id="who" class="muted"></p></div><button type="button" id="theme">Dark</button></div>
+<nav><button type="button" id="notifications">Alerts</button><button type="button" id="settings">Settings</button><button type="button" id="profile">Profile</button></nav>
+</header>
+<p id="error" class="error" role="alert"></p>
+<div id="content"></div>
+<div id="sheet" hidden></div>
+</main>
+<dialog id="modal"></dialog>
+<script src="theme.js"></script>
+<script src="core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
