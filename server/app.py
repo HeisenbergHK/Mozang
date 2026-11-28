@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 DB=os.getenv('DB_PATH','hamzang.db')
-app=FastAPI(title='Hamzang',version='0.1.2')
+app=FastAPI(title='Hamzang',version='0.1.3')
 app.add_middleware(CORSMiddleware,allow_origins=['*'],allow_methods=['*'],allow_headers=['*'])
 @contextmanager
 def db():
@@ -180,6 +180,8 @@ def remove_admin(name:str,a=Depends(admin)):
     with db() as c: c.execute('DELETE FROM admins WHERE name=? AND super=0',(name,)); c.execute('DELETE FROM sessions WHERE name=?',(name,))
     return {'ok':True}
 from fastapi.responses import FileResponse
+@app.get('/icon.png')
+def icon(): return FileResponse(Path(__file__).parent/'icon.png',media_type='image/png')
 @app.get('/style.css')
 def css(): return FileResponse(Path(__file__).parent/'style.css',media_type='text/css')
 @app.get('/dashboard.js')
