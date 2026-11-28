@@ -1,5 +1,5 @@
 services:
-  hamzang:
+  mozang:
     build: ./server
     ports:
       - "${PORT:-8080}:8080"

@@ -1,4 +1,4 @@
-# Hamzang — 0.1.1
+# Mozang — 0.1.4
 
 Local-first personal and centralized browser alarms. Development preview, not a production-certified employee monitoring system.
 
@@ -15,8 +15,8 @@ SQLite data persists in the `hamzang-data` volume. `docker compose down` preserv
 
 Prebuilt directories are in `dist/`. Rebuild both packages with `python scripts/build.py` (Python standard library only).
 
-- Chrome: unpack `dist/hamzang-chrome.zip` or use `dist/chrome`. Open `chrome://extensions`, enable Developer mode, choose Load unpacked and select the directory.
-- Firefox: unpack `dist/hamzang-firefox.zip` or use `dist/firefox`. Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and select `manifest.json`. Temporary installations disappear on restart; persistent installation on regular Firefox requires Mozilla signing. These packages are unsigned.
+- Chrome: unpack `dist/mozang-chrome.zip` or use `dist/chrome`. Open `chrome://extensions`, enable Developer mode, choose Load unpacked and select the directory.
+- Firefox: unpack `dist/mozang-firefox.zip` or use `dist/firefox`. Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and select `manifest.json`. Temporary installations disappear on restart; persistent installation on regular Firefox requires Mozilla signing. These packages are unsigned.
 
 Create a local profile. Settings → enter the server address, registration key and a device name, consent to sharing profile and managed alarm activity, then save. Personal alarms do not require a server. To add another device using the same email, copy the pairing code from the first device's Settings. Keep this code private.
 
