@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 DB=os.getenv('DB_PATH','hamzang.db')
-app=FastAPI(title='Mozang',version='0.1.4')
+app=FastAPI(title='Mozang',version='0.1.5')
 app.add_middleware(CORSMiddleware,allow_origins=['*'],allow_methods=['*'],allow_headers=['*'])
 @contextmanager
 def db():
@@ -137,6 +137,9 @@ def save_alarm(id:str,b:dict,a=Depends(admin)):
         date.fromisoformat(b['date']); datetime.strptime(b['time'],'%H:%M'); ZoneInfo(b.get('timezone','UTC'))
     except (ValueError,KeyError): fail('Invalid date, time or timezone')
     if b.get('repeat')=='custom' and not b.get('days'): fail('Choose weekdays')
+    image=b.get('image') or ''
+    if image and (not image.startswith(('data:image/png;base64,','data:image/jpeg;base64,')) or len(image)>2_900_000): fail('Photo must be a PNG or JPEG under 2 MB')
+    b['image']=image
     with db() as c:
         c.execute('BEGIN IMMEDIATE'); conflicts=[]
         for r in c.execute('SELECT * FROM alarms WHERE id!=?',(id,)):
@@ -186,3 +189,5 @@ def icon(): return FileResponse(Path(__file__).parent/'icon.png',media_type='ima
 def css(): return FileResponse(Path(__file__).parent/'style.css',media_type='text/css')
 @app.get('/dashboard.js')
 def js(): return FileResponse(Path(__file__).parent/'dashboard.js',media_type='application/javascript')
+@app.get('/shamsi.js')
+def shamsi_js(): return FileResponse(Path(__file__).parent/'shamsi.js',media_type='application/javascript')

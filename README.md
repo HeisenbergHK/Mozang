@@ -1,4 +1,4 @@
-# Mozang — 0.1.4
+# Mozang — 0.1.5
 
 Local-first personal and centralized browser alarms. Development preview, not a production-certified employee monitoring system.
 
